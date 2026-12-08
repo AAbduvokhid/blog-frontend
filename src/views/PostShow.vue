@@ -41,5 +41,10 @@ onMounted(async () => {
     <h1>{{ post.title }}</h1>
     <p>By {{ post.author ?? 'Unknown author ' }} · {{ post.total_comments }} comments </p>
     <p>{{ post.body }}</p>
+    <h3>Comments: </h3>
+    <p v-if="post.comments.length===0">No comments yet</p>
+    <ul v-else>
+      <li v-for="comment in post.comments" :key="comment.id">{{ comment.body }}</li>
+    </ul>
   </article>
 </template>
